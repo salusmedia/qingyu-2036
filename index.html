@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>晴屿 2036 · 海滨未来城探索</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-stage" aria-hidden="false">
+    <!-- 桌面端柔和背景装饰 -->
+    <div class="ambient-sun" aria-hidden="true"></div>
+    <div class="ambient-cloud ambient-cloud-1" aria-hidden="true"></div>
+    <div class="ambient-cloud ambient-cloud-2" aria-hidden="true"></div>
+
+    <!-- 桌面端左侧轻盈说明卡（仅宽屏显示） -->
+    <aside class="desktop-caption" aria-label="关于晴屿">
+      <div class="caption-badge">晴屿 OS · v2036.5</div>
+      <h1>《晴屿 2036》</h1>
+      <p>一座明亮温暖、带点海风和面包香的 AI 普及海滨小城。装在口袋里，随时逛街、聊天、听故事。</p>
+      <div class="caption-tips">
+        <span><i class="dot dot-amber"></i>无标准答案</span>
+        <span><i class="dot dot-sky"></i>100% 离线</span>
+        <span><i class="dot dot-sage"></i>自动存档</span>
+      </div>
+    </aside>
+
+    <!-- 手机外壳（移动端全屏无边框，桌面端居中呈现） -->
+    <main class="phone-shell" id="phoneShell">
+      <div class="phone-bezel">
+        <div class="phone-speaker" aria-hidden="true"></div>
+        <div class="phone-screen" id="appRoot">
+          <!-- 状态栏 -->
+          <header class="status-bar" id="statusBar">
+            <span class="status-time" id="statusTime">14:20</span>
+            <div class="status-pill" id="statusPill" title="晴屿实时信号">
+              <span class="status-dot"></span>
+              <span>晴屿局域网</span>
+            </div>
+            <div class="status-icons" aria-label="电量与信号">
+              <svg class="st-icon" viewBox="0 0 20 14" aria-hidden="true">
+                <rect x="1" y="9" width="3" height="4" rx="1" fill="currentColor" opacity="0.45"/>
+                <rect x="6" y="6" width="3" height="7" rx="1" fill="currentColor" opacity="0.7"/>
+                <rect x="11" y="3" width="3" height="10" rx="1" fill="currentColor" opacity="0.9"/>
+                <rect x="16" y="1" width="3" height="12" rx="1" fill="currentColor"/>
+              </svg>
+              <svg class="st-icon" viewBox="0 0 24 14" aria-hidden="true">
+                <rect x="1" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="3.5" y="4.5" width="12.5" height="5" rx="1.5" fill="#059669"/>
+                <rect x="21" y="5" width="2" height="4" rx="1" fill="currentColor"/>
+              </svg>
+            </div>
+          </header>
+
+          <!-- 动态视图容器 -->
+          <section class="screen-viewport" id="screenViewport" aria-live="polite"></section>
+
+          <!-- 底部通知轻气泡 -->
+          <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+          <!-- 底部 Dock 导航（锁屏时隐藏） -->
+          <nav class="phone-dock hidden" id="phoneDock" aria-label="主导航">
+            <button class="dock-btn" data-nav="home" aria-label="桌面">
+              <span class="dock-icon" id="dockIconHome"></span>
+              <span class="dock-label">桌面</span>
+            </button>
+            <button class="dock-btn" data-nav="map" aria-label="地图">
+              <span class="dock-icon" id="dockIconMap"></span>
+              <span class="dock-label">地图</span>
+            </button>
+            <button class="dock-btn" data-nav="chat" aria-label="消息">
+              <span class="dock-icon" id="dockIconChat"></span>
+              <span class="dock-badge hidden" id="dockChatBadge">0</span>
+              <span class="dock-label">消息</span>
+            </button>
+            <button class="dock-btn" data-nav="feed" aria-label="快讯">
+              <span class="dock-icon" id="dockIconFeed"></span>
+              <span class="dock-label">快讯</span>
+            </button>
+            <button class="dock-btn" data-nav="passport" aria-label="护照">
+              <span class="dock-icon" id="dockIconPassport"></span>
+              <span class="dock-label">护照</span>
+            </button>
+          </nav>
+
+          <!-- 底部 Home 条 -->
+          <div class="home-indicator-wrap" aria-hidden="true">
+            <div class="home-indicator"></div>
+          </div>
+
+          <!-- 弹窗/抽屉层（故事阅读、图鉴详情、确认重置） -->
+          <div class="sheet-overlay hidden" id="sheetOverlay" role="dialog" aria-modal="true">
+            <div class="sheet-backdrop" id="sheetBackdrop"></div>
+            <div class="sheet-panel" id="sheetPanel"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
