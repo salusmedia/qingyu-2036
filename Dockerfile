@@ -1,12 +1,16 @@
 FROM python:3.12-slim
 
-WORKDIR /app
-
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8080
+    PORT=8080 \
+    DATA_DIR=/data
 
-COPY index.html styles.css data.js app.js server.py ./
+WORKDIR /app
+
+COPY server.py ./
+COPY static ./static
+
+RUN mkdir -p /data
 
 EXPOSE 8080
 

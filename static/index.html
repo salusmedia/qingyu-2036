@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>晴屿 2036 · 同班共居版</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-stage" aria-hidden="false">
+    <!-- 桌面端柔和背景装饰 -->
+    <div class="ambient-sun" aria-hidden="true"></div>
+    <div class="ambient-cloud ambient-cloud-1" aria-hidden="true"></div>
+    <div class="ambient-cloud ambient-cloud-2" aria-hidden="true"></div>
+
+    <!-- 桌面端左侧轻盈说明卡（仅宽屏显示） -->
+    <aside class="desktop-caption" aria-label="关于晴屿">
+      <div class="caption-badge" id="desktopCaptionBadge">晴屿 OS · 同班共居版 v3.1</div>
+      <h1 id="desktopCaptionTitle">《晴屿 2036》</h1>
+      <p>外面的未来系统礼貌又高效，可它不会真的想念你。好在我们同班，还能彼此搭把手、写张歪歪扭扭的纸条，一起把海边灯塔点亮。</p>
+      <div class="caption-tips">
+        <span><i class="dot dot-amber"></i>零注册房间码</span>
+        <span><i class="dot dot-sky"></i>同班互助共居</span>
+        <span><i class="dot dot-sage"></i>无排名纯温暖</span>
+      </div>
+    </aside>
+
+    <!-- 手机外壳（移动端全屏无边框，桌面端居中呈现） -->
+    <main class="phone-shell" id="phoneShell">
+      <div class="phone-bezel">
+        <div class="phone-speaker" aria-hidden="true"></div>
+        <div class="phone-screen" id="appRoot">
+          <!-- 状态栏 -->
+          <header class="status-bar" id="statusBar">
+            <span class="status-time" id="statusTime">14:20</span>
+            <div class="status-pill" id="statusPill" title="晴屿班级信号">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="statusRoomText">晴屿局域网</span>
+            </div>
+            <div class="status-icons" aria-label="Language & status">
+              <button class="lang-globe-btn" id="statusLangBtn" type="button" title="Language / 语言" aria-label="Switch language">🌐</button>
+              <svg class="st-icon" viewBox="0 0 20 14" aria-hidden="true">
+                <rect x="1" y="9" width="3" height="4" rx="1" fill="currentColor" opacity="0.45"/>
+                <rect x="6" y="6" width="3" height="7" rx="1" fill="currentColor" opacity="0.7"/>
+                <rect x="11" y="3" width="3" height="10" rx="1" fill="currentColor" opacity="0.9"/>
+                <rect x="16" y="1" width="3" height="12" rx="1" fill="currentColor"/>
+              </svg>
+              <svg class="st-icon" viewBox="0 0 24 14" aria-hidden="true">
+                <rect x="1" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="3.5" y="4.5" width="12.5" height="5" rx="1.5" fill="#059669"/>
+                <rect x="21" y="5" width="2" height="4" rx="1" fill="currentColor"/>
+              </svg>
+            </div>
+          </header>
+
+          <!-- 动态视图容器 -->
+          <section class="screen-viewport" id="screenViewport" aria-live="polite"></section>
+
+          <!-- 2秒流动气流光带层 -->
+          <div class="airflow-overlay" id="airflowOverlay" aria-hidden="true"></div>
+
+          <!-- 底部通知轻气泡 -->
+          <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"><span class="toast-beacon-dot" id="toastBeaconDot"></span><span id="toastText"></span></div>
+
+          <!-- 底部 Dock 导航（锁屏时隐藏） -->
+          <nav class="phone-dock hidden" id="phoneDock" aria-label="主导航">
+            <button class="dock-btn" data-nav="home" aria-label="桌面">
+              <span class="dock-icon" id="dockIconHome"></span>
+              <span class="dock-label">桌面</span>
+            </button>
+            <button class="dock-btn" data-nav="map" aria-label="地图">
+              <span class="dock-icon" id="dockIconMap"></span>
+              <span class="dock-label">地图</span>
+            </button>
+            <button class="dock-btn" data-nav="chat" aria-label="同班">
+              <span class="dock-icon" id="dockIconChat"></span>
+              <span class="dock-badge hidden" id="dockChatBadge">0</span>
+              <span class="dock-label">同班</span>
+            </button>
+            <button class="dock-btn" data-nav="relay" aria-label="接龙">
+              <span class="dock-icon" id="dockIconRelay"></span>
+              <span class="dock-label">接龙</span>
+            </button>
+            <button class="dock-btn" data-nav="passport" aria-label="护照">
+              <span class="dock-icon" id="dockIconPassport"></span>
+              <span class="dock-label">护照</span>
+            </button>
+          </nav>
+
+          <!-- 底部 Home 条 -->
+          <div class="home-indicator-wrap" aria-hidden="true">
+            <div class="home-indicator"></div>
+          </div>
+
+          <!-- 弹窗/抽屉层 -->
+          <div class="sheet-overlay hidden" id="sheetOverlay" role="dialog" aria-modal="true">
+            <div class="sheet-backdrop" id="sheetBackdrop"></div>
+            <div class="sheet-panel" id="sheetPanel"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
